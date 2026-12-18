@@ -1,0 +1,9 @@
+/.tools/
+/.venv/
+/node_modules/
+__pycache__/
+*.py[cod]
+
+# 只忽略可以重新生成的制作缓存
+/projects/*/06_制作/**/work/
+/experiments/*/06_制作/**/work/
