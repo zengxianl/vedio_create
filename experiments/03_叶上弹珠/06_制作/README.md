@@ -1,10 +1,10 @@
 # 叶上弹珠 · E 版制作记录
 
-[成片](../../output/E.mp4) · [分镜 v1](storyboard-v1.md) · [提示词 v1](prompts.md) · [时间表](exposures.json) · [首尾及动作概览](contact.jpg) · [触叶细节](impact.jpg) · [空中换画](flight.jpg)
+[成片](../07_成片/E.mp4) · [分镜 v1](../03_分镜/storyboard-v1.md) · [提示词 v1](../04_原画/prompts.md) · [时间表](exposures.json) · [首尾及动作概览](contact.jpg) · [触叶细节](impact.jpg) · [空中换画](flight.jpg)
 
-[离线逐帧验片页](../../output/E-review.html)将成片解码为 40 张 540 × 960 的预览帧，点击原画可定位到对应的第一帧，支持 1×、0.5×、0.25× 和左右键逐帧查看。界面按第 1–40 帧显示，对照下表时减 1。画质以原片为准。
+[离线逐帧验片页](../07_成片/E-review.html)将成片解码为 40 张 540 × 960 的预览帧，点击原画可定位到对应的第一帧，支持 1×、0.5×、0.25× 和左右键逐帧查看。界面按第 1–40 帧显示，对照下表时减 1。画质以原片为准。
 
-制片人用内置图像工具提供 [水彩荷塘](background.png) 和 [十二张水滴原画](cels.png)。本地合成仅使用这两份输入，没有外部图像、字体或音频。单镜视觉试验，暂无字幕、配音和配乐。
+制片人用内置图像工具提供 [水彩荷塘](../04_原画/background.png) 和 [十二张水滴原画](../../../assets/露珠/cels.png)。本地合成仅使用这两份输入，没有外部图像、字体或音频。单镜视觉试验，暂无字幕、配音和配乐。
 
 ## 放映与节奏
 
@@ -28,13 +28,14 @@
 
 ```sh
 source tools/activate.sh
-cd projects/lotus_test/production/E
+cd experiments/03_叶上弹珠/06_制作
+mkdir -p ../07_成片
 node sheet.mjs
 node compose.mjs
 node compose.mjs final
 node review.mjs
-ffmpeg -v error -xerror -i ../../output/E.mp4 -f null -
-ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,duration -of json ../../output/E.mp4
+ffmpeg -v error -xerror -i ../07_成片/E.mp4 -f null -
+ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,duration -of json ../07_成片/E.mp4
 ```
 
 先渲染 [540 × 960 预览](preview.mp4)，核对触叶时的下缘和亮斑，微调两遍接触阴影后渲染 1080 × 1920 成片。已检查首尾帧、12 张原画及 13–27 帧的连续接触动作，成片为 24 fps、40 帧、约 1.67 秒，H.264，单视频流，完整解码通过。未进行实拍数据或流体动力学校验。
